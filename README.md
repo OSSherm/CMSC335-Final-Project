@@ -1,5 +1,5 @@
 Submitted by: Orande Sherman (osherma2)
-Group Members: Orande Sherman (osherma2), Theinbao Ngo (tngo1237)
+Group Members: Orande Sherman (osherma2), Thienbao Ngo (tngo1237)
 App Description: Submit equations to display on a graph. Also show weather
                  using graph for display
 YouTube Video Link: https://youtu.be/An0tWwlOa-c

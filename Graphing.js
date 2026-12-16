@@ -25,11 +25,11 @@
             app.set("views", __dirname);
 
         // Credentials.
-        /*
+        
             require("dotenv").config({
             path: path.resolve(__dirname, ".env"),
             });
-        */
+        
 
         /* For doing math. */
             const math = require("mathjs");
