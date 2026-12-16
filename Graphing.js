@@ -1,9 +1,5 @@
     "use strict";
 
-    /* Boiler plate code. */
-
-        //Our imports:
-
         const path = require("path");
 
         /* File System. */
@@ -13,11 +9,8 @@
 
         /* The infastructure that handles server requests like get and post, etc. */
             const express = require("express");
-                /* We actually have to create the app. */
-                    const app = express();
+            const app = express();
 
-        
-        /* Is this the middleware? - Tim. */
             app.use(express.urlencoded({ extended: true }));
            
         /* This sets up the router. */
@@ -37,8 +30,6 @@
             path: path.resolve(__dirname, ".env"),
             });
         */
-        // Sherman says we no longer need this.
-        // const { MongoClient, ServerApiVersion } = require("mongodb");
 
         /* For doing math. */
             const math = require("mathjs");
@@ -54,8 +45,6 @@
 
             const Equation = mongoose.model("Equation", equationSchema);
 
-
-/* End of boiler plate code. */
 let displayWeather = true;
 const SHERMAN_API_KEY = "49c9d02d61724f8c9ee164202261112";
 
@@ -103,7 +92,6 @@ class Graphing{
                     res.redirect("/equations/delete");
                 });
 
-                // Tim Prototype.
 
                     equationRouter.get("/delete-all", async (req, res) => {
                         const equations = await Equation.find({});
@@ -127,16 +115,6 @@ class Graphing{
             // --- --- --- ---
 
                 /*
-                    I need a way to get the temperatures,
-                    without having Sherman's password inside
-                    of the browser program.
-                                                      - Tim.
-
-                    Because the BROWSER cannot access .env like so
-                    
-                        const API_KEY = "49c9d02d61724f8c9ee164202261112";
-                    
-                    , only the SERVER can.
                 
                     This is the code that grabs the weekly
                     temperatures.
