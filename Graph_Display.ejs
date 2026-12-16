@@ -112,10 +112,6 @@
                 // Something to do all math.
                 let answer = math.evaluate(expression, { x: x });
 
-                /*
-                    NaN or Infinity (such as dividing by 0 or Math.sqrt(-1))
-                Implement catch cases.
-                */
                 if (typeof answer !== "number" || !Number.isFinite(answer)) {
                     throw new Error(`Infinity or Non-Finite Number!`);
                     //This will be try catch'd in a different code.

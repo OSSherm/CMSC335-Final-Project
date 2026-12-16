@@ -87,7 +87,7 @@ class Graphing{
 
                 equationRouter.get("/add", (req, res) => {
                     res.render("Add_Equation", {
-                        message: null //What does this do? - Tim.
+                        message: null
                     });
                 });
 
