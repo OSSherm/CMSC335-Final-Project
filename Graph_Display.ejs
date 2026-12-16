@@ -37,15 +37,6 @@
         The graph below only has quadrants I and IV.
         </div>
 
-        <!-- 
-        As in these ones.
-
-        |+
-        |---
-        |-
-        
-        -->
-
         <!-- The Graph. -->
         <canvas id="canvas" width="700" height="400"></canvas>
 
@@ -57,8 +48,6 @@
         </div>
 
         <script>
-
-        // Add to seperate doc?
         "use strict";
 
         // Sets up canvas elements.
@@ -74,9 +63,6 @@
         // Sets up how the line will be drawn.
         let next_color =
              "black"
-                /* Color would be independent of users.
-                So you shouldn't have it be stored in
-                the server. */
             , pointThickness = 2;
         // --- --- --- --- --- --- --- --- ---
 
@@ -109,7 +95,6 @@
             */
             function doMath(x, expression){
 
-                // Something to do all math.
                 let answer = math.evaluate(expression, { x: x });
 
                 if (typeof answer !== "number" || !Number.isFinite(answer)) {
@@ -117,7 +102,6 @@
                     //This will be try catch'd in a different code.
                 }
 
-                /* Return result? */
                 return answer;
             }
 
@@ -157,7 +141,7 @@
             */
             function drawWeather(weeklyTempArray /* ONLY have an array of 7. */ ){
 
-                context.fillStyle = "lightblue"; // Is there a light blue?
+                context.fillStyle = "lightblue";
 
                 /* Check if the array is actually an array and 7 long,
                 if not, then end program early. */
@@ -226,7 +210,6 @@
 
                 }
 
-                // Turn this into a function? MakeColor?
                 // After every function is drawn, change color.
 
                     let random1 = Math.floor(Math.random() * (256 / 2));
@@ -250,7 +233,7 @@
                 
             } // End of drawFunction.
 
-            function drawFunctions(theArray = DEFAULTFUNCTIONS){
+            function drawFunctions(){
 
                 /* For loop -> all the equations on mongo DB */
 
@@ -329,12 +312,11 @@
         </span>
 
         <br>
-        <iframe width="300" height="300" src="https://www.youtube.com/embed/Bg6dxhJbq78"></iframe>
+        <iframe width="300" height="300" src="https://youtu.be/An0tWwlOa-c"></iframe>
 
     <hr>
 
     <strong> (End of page!) </strong>
-    <!-- Was originally the last updated, but I can't get it working. -->
 
     </body> <!-- End of body. -->
 

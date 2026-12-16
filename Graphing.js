@@ -1,14 +1,3 @@
-/*
-
-    NOTES: 
-
-    Don't forget! Remove the node_modules folder
-    before you submit!
-
-    - Ask Sherman to fix API_KEY bug.
-
-*/
-
     "use strict";
 
     /* Boiler plate code. */
