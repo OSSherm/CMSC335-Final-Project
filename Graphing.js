@@ -43,10 +43,11 @@
             app.set("views", __dirname);
 
         // Credentials.
+        /*
             require("dotenv").config({
             path: path.resolve(__dirname, ".env"),
             });
-
+        */
         // Sherman says we no longer need this.
         // const { MongoClient, ServerApiVersion } = require("mongodb");
 
