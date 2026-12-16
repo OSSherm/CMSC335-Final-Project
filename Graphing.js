@@ -1,60 +1,75 @@
-"use strict";
+/*
 
-const path = require("path");
-const fs = require("fs");
-const mongoose = require("mongoose");
+    NOTES: 
 
-const express = require("express");
-const app = express();
-app.use(express.urlencoded({ extended: true }));
-const equationRouter = express.Router();
-const portNumber = 3000;
+    Don't forget! Remove the node_modules folder
+    before you submit!
 
-app.use("/equations", equationRouter);
+    - Ask Sherman to fix API_KEY bug.
+
+*/
+
+    "use strict";
+
+    /* Boiler plate code. */
+
+        //Our imports:
+
+        const path = require("path");
+
+        /* File System. */
+            const fs = require("fs");
+
+        const mongoose = require("mongoose");
+
+        /* The infastructure that handles server requests like get and post, etc. */
+            const express = require("express");
+                /* We actually have to create the app. */
+                    const app = express();
+
+        
+        /* Is this the middleware? - Tim. */
+            app.use(express.urlencoded({ extended: true }));
+           
+        /* This sets up the router. */
+            const equationRouter = express.Router();
+            const portNumber = 3000;
+            app.use("/equations", equationRouter);
+
+        /* This is a function attached to the object we just created,
+        and we're bassically saying "This is the ending of our files."*/
+            app.set("view engine", "ejs");
+        /* Has to come after path. */
+            app.set("views", __dirname);
+
+        // Credentials.
+            require("dotenv").config({
+            path: path.resolve(__dirname, ".env"),
+            });
+
+        // Sherman says we no longer need this.
+        // const { MongoClient, ServerApiVersion } = require("mongodb");
+
+        /* For doing math. */
+            const math = require("mathjs");
+
+        /* Schema for getting data from MongoDB.
+        
+           NOTES:
+            If I want to use my database (Tim) change to "function" instead.
+        */
+            const equationSchema = new mongoose.Schema({
+                equation: String
+            });
+
+            const Equation = mongoose.model("Equation", equationSchema);
 
 
-app.set("view engine", "ejs");
-app.set("views", __dirname);
-
-require("dotenv").config({
-path: path.resolve(__dirname, ".env"),
-});
-
-//const { MongoClient, ServerApiVersion } = require("mongodb");
-const math = require("mathjs");
-
-const equationSchema = new mongoose.Schema({
-    equation: String
-});
-
-const Equation = mongoose.model("Equation", equationSchema);
+/* End of boiler plate code. */
+let displayWeather = true;
+const SHERMAN_API_KEY = "49c9d02d61724f8c9ee164202261112";
 
 class Graphing{
-
-    /* Variables. */
-
-    /* Functions. */
-
-    
-        /* 
-            Whatever x you input, you get y out.
-            
-              You must use x in the expression (string)
-            you want to pass in.
-        */
-
-        /*
-              NaN or Infinity (such as dividing by 0 or Math.sqrt(-1))
-            Implement catch cases.
-
-            Return error? Then try catch?
-        */
-
-        static doMath(x, expression){
-
-                // Something to do all math.
-                return math.evaluate(expression, { x: x });
-        }
 
     /* Main function responsible for everything. */
     static async main(){
@@ -62,57 +77,146 @@ class Graphing{
         // Allows me to use a seperate CSS file. (DO NOT REMOVE!)
         app.use(express.static("."));
 
-        /* Assume for now that there's no arguments you have to worry about. */
+        /* All paths. */
 
-        /* All gets and posts go inside of here. */
-        await mongoose.connect(process.env.MONGO_CONNECTION_STRING);
-        console.log("Connected to MongoDB");
+            await mongoose.connect(process.env.MONGO_CONNECTION_STRING);
+            console.log("Connected to MongoDB");
 
-        equationRouter.get("/add", (req, res) => {
-            res.render("Add_Equation", {
-                message: null
-            });
-        });
 
-        equationRouter.post("/add", async (req, res) => {
-            const newEq = new Equation({
-                equation: req.body.equation
-            });
-            await newEq.save();
-            res.render("Add_Equation", {
-                message: `${req.body.equation} was added successfully!`
-            });
-        });
+            /* All gets and posts go under here. */
 
-        equationRouter.get("/delete", async (req, res) => {
-            const equations = await Equation.find({});
-            res.render("Delete_Equation", {
-                equations: equations
-            })
-        });
+                equationRouter.get("/add", (req, res) => {
+                    res.render("Add_Equation", {
+                        message: null //What does this do? - Tim.
+                    });
+                });
 
-        equationRouter.post("/delete", async (req, res) => {
-            await Equation.findByIdAndDelete(req.body.id);
-            res.redirect("/equations/delete");
-        });
+                equationRouter.post("/add", async (req, res) => {
+                    const newEq = new Equation({
+                        equation: req.body.equation
+                    });
+                    await newEq.save();
+                    res.render("Add_Equation", {
+                        message: `${req.body.equation} was added successfully!`
+                    });
+                });
 
-        app.get("/", async (req, res) => {
-            const equations = await Equation.find({});
-            res.render("Graph_Display", {
-                equations: equations
-            })
-        });
+                equationRouter.get("/delete", async (req, res) => {
+                    const equations = await Equation.find({});
+                    res.render("Delete_Equation", {
+                        equations: equations
+                    })
+                });
 
-        app.listen(portNumber, () => {
-            console.log(`Server running on port ${portNumber}`);
-        });
+                equationRouter.post("/delete", async (req, res) => {
+                    await Equation.findByIdAndDelete(req.body.id);
+                    res.redirect("/equations/delete");
+                });
 
-    }
-}
+                // Tim Prototype.
+
+                    equationRouter.get("/delete-all", async (req, res) => {
+                        const equations = await Equation.find({});
+                        res.render("Delete_All");
+                    });
+
+                    equationRouter.post("/delete-all", async (req, res) => {
+                        await Equation.deleteMany({});
+                        res.redirect("/");
+                    });
+
+                // --- --- --- ---
+
+                app.get("/", async (req, res) => {
+                    const equations = await Equation.find({});
+                    res.render("Graph_Display", {
+                        equations: equations
+                    })
+                });
+                
+            // --- --- --- ---
+
+                /*
+                    I need a way to get the temperatures,
+                    without having Sherman's password inside
+                    of the browser program.
+                                                      - Tim.
+
+                    Because the BROWSER cannot access .env like so
+                    
+                        const API_KEY = "49c9d02d61724f8c9ee164202261112";
+                    
+                    , only the SERVER can.
+                
+                    This is the code that grabs the weekly
+                    temperatures.
+                */
+                app.get("/getTemperatures", async (request, response) => {
+
+                    try {
+                        let API_KEY;
+
+                        if( displayWeather == true ) {
+                            API_KEY = SHERMAN_API_KEY;
+                        } else {
+                            API_KEY = null;
+                        }
+
+                        const res = await fetch(`https://api.weatherapi.com/v1/forecast.json?key=${API_KEY}&q=London&days=7`);
+
+                        // Coverts JSON to JavaScript Object.
+                        const data = await res.json();
+
+                        // You could get the daily averages like this:
+                        const weeklyTemperature = data.forecast.forecastday.map(entry => entry.day.avgtemp_f);                                
+                        
+                        //Sends the array back as JSON text.
+                        response.json(weeklyTemperature);
+
+                    } catch (error) {
+                        // This only checks to see if there was an error, not if it actually returned an array.
+                        console.error("Unable to load temperatures from API:", error);
+                        response.status(500).json({ error: "Failed to load functions from API!" });
+                    }
+
+                }); // End of function.
+
+                equationRouter.post("/turnWeatherON_OFF", async (request, response) => {
+                    displayWeather = !displayWeather;
+                    response.redirect("/");
+                });
+
+                // Gives message when server is running.
+                app.listen(portNumber, () => {
+                    console.log(`Server running on port ${portNumber}`);
+                });
+
+                // Allows me to stop program in terminal.
+                const prompt = "Stop to shutdown the server: ";
+
+                process.stdin.on("readable", async function () {
+                    const input = process.stdin.read();
+                    if (input !== null) {
+                        const command = input.toString().trim().toLowerCase();
+
+                        if (command === "stop") {
+                            process.stdout.write("Shutting down the server\n");
+                            await mongoose.connection.close();
+                            process.exit(0);
+                        } else {
+                            process.stdout.write(`Invalid command: ${command}\n`);
+                        }
+
+                        process.stdout.write(prompt);
+                        process.stdin.resume();
+                    }
+                });
+
+
+                } // End of main.
+            }
 
 /* End of class. */
 
 /* Call this function to execute the rest of the code. */
 Graphing.main();
-
-/* NOTES: */
